@@ -1,0 +1,22 @@
+name: Test Bash Script
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  run-loop-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Give execute permission and run script
+        run: |
+          chmod +x loop_practice.sh
+          ./loop_practice.sh
+
+      - name: Verify created folders
+        run: ls -la
